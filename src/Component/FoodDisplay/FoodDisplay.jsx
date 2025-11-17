@@ -4,7 +4,7 @@ import { ListImageContext } from '../../Context/ListImageContext'
 const FoodDisplay = ({category}) => {
     
     const {food_list} = useContext(ListImageContext)
-   console.log(food_list``);
+   console.log(food_list);
    
   return (
     <div className='food-display' id='food-display'>
