@@ -1,27 +1,31 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import './Navbar.css'
-const Navbar = () => {
+import { Link } from 'react-router-dom'
+import { ListImageContext } from '../../Context/ListImageContext'
+const Navbar = ({setShowLogin}) => {
     const [menu,setmenu] = useState("Home")
+    const {getTotalCartAmount} = useContext(ListImageContext)
+
  
 
 
   return (
     <div>
         <div className="navbar">
-            <img src= "../../src/assets/logo.png" className='logo' alt="" />
+            <Link to='/'><img src= "../../src/assets/logo.png" className='logo' alt="" /></Link>
             <ul className="navbar-menu">
-                <li onClick={()=> setmenu("Home")} className= {menu=="Home"?"active":""}>Home</li>
-                <li onClick={()=> setmenu("Menu")} className= {menu=="Menu"?"active":""}>Menu</li>
-                <li onClick={()=> setmenu("Mobile-App")} className= {menu=="Mobile-App"?"active":""}>Mobile-App</li>
-                <li onClick={()=> setmenu("Contact Us")} className= {menu=="Contact Us"?"active":""}>Contact Us</li>
+                <Link to='/' onClick={()=> setmenu("Home")} className= {menu=="Home"?"active":""}>Home</Link>
+                <a href='#explore-menu' onClick={()=> setmenu("Menu")} className= {menu=="Menu"?"active":""}>Menu</a>
+                <a href='#app-download' onClick={()=> setmenu("Mobile-App")} className= {menu=="Mobile-App"?"active":""}>Mobile-App</a>
+                <a href='#footer' onClick={()=> setmenu("Contact Us")} className= {menu=="Contact Us"?"active":""}>Contact Us</a>
             </ul>
             <div className="navbar-right">
                 <img src="../../src/assets/search_icon.png" alt="" />
                 <div className="navbar-search-icon">
-                    <img src="../../src/assets/basket_icon.png" alt="" />
-                    <div className="dot"></div>
+                    <Link to='/cart'><img src="../../src/assets/basket_icon.png" alt="" /></Link>
+                    <div className={getTotalCartAmount()===0?"":"dot"}></div>
                 </div>
-                <button>Sign In</button>
+                <button onClick={()=>setShowLogin(true)}>Sign In</button>
             </div>
         </div>
     </div>
